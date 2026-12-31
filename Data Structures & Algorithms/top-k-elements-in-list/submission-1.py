@@ -1,12 +1,22 @@
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        dict1={}
-        for i in range(0,len(nums)):
-            if(nums[i] in dict1):
-                dict1[nums[i]]+=1
-            else:
-                dict1[nums[i]]=1
+        a=Counter(nums)
+        bucket=[[] for i in range(0,len(nums)+1)]
+        ans=[]
+        anscount=k
+
+        for i in a.keys():
+            bucket[a[i]].append(i)
+
+        for j in range(len(nums),-1,-1):
+            temp=bucket[j]
+            for e in temp:
+                if(anscount==0):
+                    return ans
+                ans.append(e)
+                anscount-=1
         
-        keys=sorted(dict1.keys(), key=lambda x: dict1[x], reverse=True)
-        return keys[0:k]
-        
+        return ans
+
+
+
