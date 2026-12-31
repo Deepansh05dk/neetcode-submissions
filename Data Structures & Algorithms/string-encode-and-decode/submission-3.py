@@ -1,38 +1,23 @@
 class Solution:
 
     def encode(self, strs: List[str]) -> str:
-        first=""
-         
-        for i in strs:
-            first+=str(len(i))+"-"
-
-        first=first[:-1]+"#"
-        print(first+"".join(strs))
-
-        return first+"".join(strs)
-
+        return "".join([f"{len(w)}.{w}" for w in strs])
 
     def decode(self, s: str) -> List[str]:
-        first=""
-        for i in s:
-            if(i=="#"):
-                break
-            first+=i
-
-        second=s[len(first)+1:]
-
-        first=list(map(int,first.split("-"))) if len(first)>0 else []
         ans=[]
-        index = 0
+        i=0
 
-        for length in first:
-            ans.append(second[index:index + length])
-            index += length
-
+        while(i< len(s)):
+            dot = s.find(".", i)
+            length = int(s[i:dot])
+            start = dot + 1
+            end = start + length
+            ans.append(s[start:end])
+            i = end
+        
         return ans
 
             
-
 
             
 
