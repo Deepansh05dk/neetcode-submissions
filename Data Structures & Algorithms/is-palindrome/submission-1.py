@@ -1,13 +1,24 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
         start=0
-        s=''.join(char for char in s if char.isalnum())
         end=len(s)-1
-        print(s)
+        
         while(start<end):
+
+            while(start<end and not s[start].isalnum()):
+                start+=1
+            
+            while(start<end and not s[end].isalnum()):
+                end-=1
+
+            if(start>end):
+                return False
+
             if(s[start].lower()!=s[end].lower()):
                 return False
+        
             start+=1
             end-=1
-        return True
         
+        return True
+            
