@@ -1,33 +1,23 @@
 class Solution:
+
     def isValidSudoku(self, board: List[List[str]]) -> bool:
-        def is_valid_unit(unit):
-            # Filter out the empty cells ('.') and check for duplicates
-            unit = [num for num in unit if num != '.']
-            return len(unit) == len(set(unit))
-        
-        def is_valid_row(board):
-            for row in board:
-                if not is_valid_unit(row):
+        rows = defaultdict(set)
+        cols = defaultdict(set)
+        boxes = defaultdict(set)
+
+        for r in range(9):
+            for c in range(9):
+                val = board[r][c]
+                if val == ".":
+                    continue
+                if (
+                    val in rows[r]
+                    or val in cols[c]
+                    or val in boxes[(r // 3, c // 3)]
+                ):
                     return False
-            return True
-        
-        def is_valid_col(board):
-            for col in range(9):
-                if not is_valid_unit([board[row][col] for row in range(9)]):
-                    return False
-            return True
-        
-        def is_valid_sub_boxes(board):
-            for box_row in range(3):
-                for box_col in range(3):
-                    sub_box = [
-                        board[row][col]
-                        for row in range(box_row * 3, (box_row + 1) * 3)
-                        for col in range(box_col * 3, (box_col + 1) * 3)
-                    ]
-                    if not is_valid_unit(sub_box):
-                        return False
-            return True
-        
-        return is_valid_row(board) and is_valid_col(board) and is_valid_sub_boxes(board)
-        
+                rows[r].add(val)
+                cols[c].add(val)
+                boxes[(r // 3, c // 3)].add(val)
+
+        return True
