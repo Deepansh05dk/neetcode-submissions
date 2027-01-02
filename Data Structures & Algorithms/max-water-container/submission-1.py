@@ -1,20 +1,17 @@
 class Solution:
     def maxArea(self, heights: List[int]) -> int:
-        ans=-1
-
         start=0
         end=len(heights)-1
+        ans=0
 
         while(start<end):
-            f=heights[start]
-            s=heights[end]
-            ans=max(ans,min(f,s)*(end-start))
-
-            if(f<=s):
-                start+=1
-
-            else:
+            val1=heights[start]
+            val2=heights[end]
+            ans=max(ans,min(val1,val2)*(end-start))
+            if(val1>val2):
                 end-=1
-
+            else:
+                start+=1
+            
         return ans
-        
+
